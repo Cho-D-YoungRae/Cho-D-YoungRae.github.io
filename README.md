@@ -28,9 +28,9 @@ npm run preview # 빌드 결과 로컬 확인
 
 ### 게시글 작성
 
-`src/content/posts/` 디렉토리에 Markdown(`.md`) 파일을 생성합니다.
+`src/content/posts/YYYY-MM-DD-슬러그/index.md`에 글을 작성합니다. 폴더명이 URL 슬러그가 됩니다. 예를 들어 `2026-09-18-network-is-not-free/index.md`의 주소는 `/posts/2026-09-18-network-is-not-free/`입니다.
 
-**파일명 규칙**: `YYYY-MM-DD-슬러그.md` (예: `2026-09-18-network-is-not-free.md`) — 파일명이 곧 URL 슬러그가 됩니다.
+글에 이미지가 있으면 `index.md` 옆에 `images/` 폴더를 만들고 본문에서 `![이미지 설명](./images/1.png)`로 참조합니다. 블로그 공통 에셋은 `src/assets/`에 둡니다.
 
 **Front matter 예시**:
 
@@ -104,7 +104,7 @@ export default Greeting;
 ### 4. 메타데이터 / SEO
 
 - 발행 글은 `description`(요약) **필수**
-- OG 이미지는 빌드 시 동적 생성(satori) — 별도 작업 불필요
+- 별도 공유 이미지를 사용하려면 front matter에 `ogImage: ./images/cover.png`를 지정합니다. 생략하면 빌드 시 자동 생성됩니다.
 - 초안(`draft`) 글은 빌드에서 제외되어 검색·피드·사이트맵에 노출되지 않음
 
 ### 5. 배포 전 체크리스트

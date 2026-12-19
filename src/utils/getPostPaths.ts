@@ -22,6 +22,9 @@ function getIdSlug(id: string): string {
 
 function getPostSlugPath(id: string, filePath: string | undefined): string {
   const pathSegments = getPostPathSegments(filePath);
+  if (pathSegments.length && filePath?.match(/\/index\.mdx?$/)) {
+    return pathSegments.join("/");
+  }
   const slug = getIdSlug(id);
   return pathSegments.length > 0
     ? [...pathSegments, slug].join("/")

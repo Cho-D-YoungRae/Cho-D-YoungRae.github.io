@@ -8,7 +8,7 @@ body:
     attributes:
       label: 대상 글
       description: 블로그 URL 또는 src/content/posts/ 아래 파일 경로
-      placeholder: src/content/posts/2026-06-28-claude-code.md
+      placeholder: src/content/posts/2026-06-28-claude-code/index.md
     validations:
       required: true
 

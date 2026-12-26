@@ -4,7 +4,7 @@ AstroPaper v6 기반 한국어 기술 블로그 (`lang: ko`)
 
 ## 기술 스택
 
-- Node.js 24, TypeScript, Astro 6, Tailwind 4
+- Node.js 24, TypeScript, Astro 7, Tailwind 4
 - AstroPaper v6 테마, Pagefind(검색), astro-expressive-code(코드블록), Giscus(댓글)
 
 ## 명령어

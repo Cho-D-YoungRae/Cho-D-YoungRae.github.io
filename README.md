@@ -2,7 +2,7 @@
 
 > 🔗 **블로그**: https://cho-d-youngrae.github.io
 
-[AstroPaper](https://github.com/satnaing/astro-paper) v6(Astro 6) 기반 한국어 기술 블로그.
+[AstroPaper](https://github.com/satnaing/astro-paper) v6(Astro 7) 기반 한국어 기술 블로그.
 
 ## 개발
 

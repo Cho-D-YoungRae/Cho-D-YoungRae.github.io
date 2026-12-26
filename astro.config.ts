@@ -17,6 +17,8 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  // Astro 7 기본값('jsx')은 인라인 요소 사이의 공백을 제거하므로 기존 방식을 유지함
+  compressHTML: true,
   integrations: [
     expressiveCode({
       themes: ["min-light", "night-owl"],
@@ -51,6 +53,16 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Vite 8에서 구형 Safari용 -webkit-backdrop-filter가 제거되지 않도록 지정함
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox114",
+        "safari16.4",
+        "ios16.4",
+      ],
+    },
   },
   fonts: [
     {

@@ -94,6 +94,27 @@ const rssHref = getRelativeLocaleUrl(
       )
     }
 
+    <!-- Google Analytics (GA4): 프로덕션 빌드에서 측정 ID가 있을 때만 로드 -->
+    {
+      import.meta.env.PROD && site.googleAnalyticsId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}
+          />
+          <script is:inline define:vars={{ gaId: site.googleAnalyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag("js", new Date());
+            window.gtag("config", gaId);
+          </script>
+        </>
+      )
+    }
+
     <!--
       Inline FOUC-prevention script: sets data-theme on <html> before
       the browser paints. Runs synchronously, no defer/async.
